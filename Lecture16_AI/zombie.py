@@ -109,7 +109,15 @@ class Zombie:
         self.y += distance * math.sin(self.dir)
 
     def move_to_reverse_boy(self, r=0.5):
-        pass
+        self.state = 'Walk'
+        self.dir = math.atan2(self.y - common.boy.y, self.x - common.boy.x)
+        distance = RUN_SPEED_PPS * game_framework.frame_time
+        self.x += distance * math.cos(self.dir)
+        self.y += distance * math.sin(self.dir)
+        if not self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, r):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.RUNNING
 
 
 
@@ -177,6 +185,8 @@ class Zombie:
         c1 = Condition('소년이 근처에 있는가?', self.if_boy_nearby, 7)
         a4 = Action('소년한테 접근', self.move_to_boy)
         root = chase_boy = Sequence('소년을 추적', c1, a4)
+
+
 
         root = chase_or_flee = Selector('추적 또는 배회', chase_boy, wander)
 
