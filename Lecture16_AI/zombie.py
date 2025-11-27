@@ -5,7 +5,7 @@ import math
 import game_framework
 from behavior_tree import BehaviorTree, Action, Sequence, Condition, Selector
 import common
-
+from boy import Boy
 # zombie Run Speed
 PIXEL_PER_METER = (10.0 / 0.3)  # 10 pixel 30 cm
 RUN_SPEED_KMPH = 10.0  # Km / Hour
@@ -108,6 +108,10 @@ class Zombie:
         self.x += distance * math.cos(self.dir)
         self.y += distance * math.sin(self.dir)
 
+    def move_to_reverse_boy(self, r=0.5):
+        pass
+
+
 
 
 
@@ -151,10 +155,13 @@ class Zombie:
         self.loc_no = (self.loc_no + 1) % len(self.patrol_locations)
         return BehaviorTree.SUCCESS
         pass
-    def compare_ball_count(self, count):
-        pass
-    def move_to_reverse_boy(self, r=0.5):
-        self.state = 'Walk'
+    def compare_ball_count(self):
+        if common.boy is None:
+            return BehaviorTree.FAIL
+        if self.ball_count < common.boy.ball_count:
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
         pass
 
 
