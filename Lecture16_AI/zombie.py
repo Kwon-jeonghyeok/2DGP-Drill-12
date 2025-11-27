@@ -186,10 +186,12 @@ class Zombie:
         a4 = Action('소년한테 접근', self.move_to_boy)
         root = chase_boy = Sequence('소년을 추적', c1, a4)
 
+        c2 = Condition('좀비의 공보다 소년의 공이 더 많은가?', self.compare_ball_count)
+        _flee = Action('소년으로부터 도망', self.move_to_reverse_boy)
+        _flee_seq = Sequence('도망', c1,c2, _flee)
 
-
-        root = chase_or_flee = Selector('추적 또는 배회', chase_boy, wander)
-
+        #root = chase_or_flee = Selector('추적 또는 배회', chase_boy, wander)
+        root = Selector('추적/도망/배회', _flee_seq, chase_boy, wander)
         #a5= Action('순찰 위치 가져오기', self.get_patrol_location)
         #root = patrol = Sequence('순찰', a5, a2)
 
