@@ -151,13 +151,18 @@ class Zombie:
         self.loc_no = (self.loc_no + 1) % len(self.patrol_locations)
         return BehaviorTree.SUCCESS
         pass
+    def compare_ball_count(self, count):
+        pass
+    def move_to_reverse_boy(self, r=0.5):
+        self.state = 'Walk'
+        pass
 
 
     def build_behavior_tree(self):
 
-        a1 = Action('Set target location', self.set_target_location, 500, 50)
+        #a1 = Action('Set target location', self.set_target_location, 500, 50)
         a2 = Action('Move to', self.move_to)
-        root =  move_to_target_location = Sequence('Move to target location',a1, a2)
+        #root =  move_to_target_location = Sequence('Move to target location',a1, a2)
 
         a3 = Action('Set random location', self.set_random_location)
         root = wander = Sequence('Wander', a3, a2)
